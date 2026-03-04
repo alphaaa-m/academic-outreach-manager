@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Academic Outreach Manager
 
-## Getting Started
+A full-stack web application for managing professor outreach during academic applications. Built with Next.js 16, TypeScript, Tailwind CSS, shadcn/ui, Framer Motion, and Notion as the database.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Hierarchical navigation**: Country -> University -> Professors
+- **Notion as primary database** -- no local DB needed
+- **JSON import** -- import your starting professor dataset directly from JSON
+- **Professor management** -- track emails, status, research interests, notes, reminder dates
+- **Status tracking** -- Pending / Sent / Reminder / No Opening / Accepted / Rejected
+- **Inline editing** -- update status from the table, open detail drawer for full edit
+- **Dark mode** support
+- **Responsive, animated UI** with Framer Motion
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Layer       | Technology                                  |
+|-------------|---------------------------------------------|
+| Framework   | Next.js 16 (App Router)                     |
+| Language    | TypeScript                                  |
+| Styling     | Tailwind CSS v4                             |
+| Components  | shadcn/ui (New York style)                  |
+| Animation   | Framer Motion                               |
+| Backend     | Next.js Server Actions                      |
+| Database    | Notion API v2                               |
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Quick Start
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Copy .env.example to .env.local and fill in NOTION_API_KEY + NOTION_PARENT_PAGE_ID
+2. npm install
+3. npm run dev
+4. Visit http://localhost:3000/setup to create Notion databases
+5. Copy the generated DB IDs into .env.local, restart
+6. Visit http://localhost:3000/migrate to import your `emails.json` data
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+src/
+  actions/          - Server Actions (backend logic)
+  app/              - Next.js App Router pages
+  components/       - UI components
+  lib/              - Notion client, service layer, migration utilities
+  types/            - Shared TypeScript types
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Routes
+
+  /         Main dashboard
+  /setup    Create Notion databases (run once)
+  /migrate  Import and migrate JSON data
